@@ -1,4 +1,3 @@
---- I. Bối cảnh
 --- II. DDL
 CREATE TABLE Students(
     MaHV VARCHAR(10) PRIMARY KEY,
@@ -189,7 +188,7 @@ end;
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE TRIGGER tg_update_student_count BEFORE INSERT OR UPDATE ON Payments
+CREATE OR REPLACE TRIGGER tg_check_payment_date BEFORE INSERT OR UPDATE ON Payments
 FOR EACH ROW
 EXECUTE FUNCTION trigger_check_payment_date();
 
@@ -227,7 +226,7 @@ BEGIN
 end;
 $$;
 --  CALL sp_add_course('C010', 'Ban Hang Online', 'Sales', 500000);
-SELECT * FROM Courses;  
+SELECT * FROM Courses;
 -- 6.Chuyển đổi khóa học – sp_switch_course
 CREATE OR REPLACE PROCEDURE sp_switch_course(p_MaDK VARCHAR(15), p_MaKH VARCHAR(15))
 LANGUAGE plpgsql
