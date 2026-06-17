@@ -226,8 +226,10 @@ BEGIN
 end;
 $$;
 --  CALL sp_add_course('C010', 'Ban Hang Online', 'Sales', 500000);
-SELECT * FROM Courses;
+-- SELECT * FROM Courses;
+
 -- 6.Chuyển đổi khóa học – sp_switch_course
+
 CREATE OR REPLACE PROCEDURE sp_switch_course(p_MaDK VARCHAR(15), p_MaKH VARCHAR(15))
 LANGUAGE plpgsql
 AS $$
